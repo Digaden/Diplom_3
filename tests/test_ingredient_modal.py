@@ -7,8 +7,12 @@ def test_ingredient_modal_open_close(driver):
     page = MainPage(driver)
     page.open()
     page.click_any_ingredient()
-    assert page.find(page.MODAL_CONTAINER)
+    
+    # Проверяем, что модалка открылась
+    assert page.is_modal_visible(), "Модалка ингредиента не открылась."
+    
+    # Закрываем модалку
     page.close_modal()
-    # после закрытия модалки контейнера не должно быть видно
-    elems = driver.find_elements(*page.MODAL_CONTAINER)
-    assert len(elems) == 0
+    
+    # Проверяем, что модалка закрылась
+    assert not page.is_modal_visible(), "Модалка ингредиента не закрылась."
